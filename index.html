@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPV cost & carry calculator</title>
+  <meta name="description" content="Free calculator for angel syndicate leads and emerging fund managers: estimate SPV costs, cost per investor, carry and time to close.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>SPV cost & carry calculator</h1>
+      <p class="lede">For first-time angel syndicate leads and emerging fund managers. See roughly what an SPV costs to set up and run, what it costs each investor, what you could earn in carry, and how long it takes to close.</p>
+      <p class="disclaimer" role="note">Estimates only, for illustration. Not financial, legal or tax advice.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Step 1: inputs -->
+    <section class="card" aria-labelledby="inputs-title">
+      <h2 id="inputs-title">Your deal</h2>
+      <form id="calc-form" novalidate>
+        <div class="grid">
+          <label>Currency
+            <select name="currency">
+              <option value="GBP" selected>GBP (£)</option>
+              <option value="USD">USD ($)</option>
+            </select>
+          </label>
+          <label>Jurisdiction
+            <select name="jurisdiction">
+              <option value="UK" selected>UK</option>
+              <option value="US">US</option>
+            </select>
+          </label>
+          <label class="span-2">Total amount being raised
+            <span class="input-prefix">
+              <span class="prefix" data-currency-symbol>£</span>
+              <input name="amountRaised" type="number" inputmode="numeric" min="1000" step="1000" value="250000" required>
+            </span>
+          </label>
+          <label>Number of investors (LPs)
+            <input name="numInvestors" type="number" inputmode="numeric" min="1" step="1" value="20" required>
+          </label>
+          <label>Your carry
+            <span class="input-suffix">
+              <input name="carryPct" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="20" required>
+              <span class="suffix">%</span>
+            </span>
+          </label>
+          <label><span>Upfront fee to investors <small>(optional)</small></span>
+            <span class="input-suffix">
+              <input name="upfrontFeePct" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="0">
+              <span class="suffix">%</span>
+            </span>
+          </label>
+          <label>Illustrative exit multiple
+            <span class="input-suffix">
+              <input name="exitMultiple" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="3" required>
+              <span class="suffix">x</span>
+            </span>
+          </label>
+        </div>
+        <ul id="calc-errors" class="errors" aria-live="polite"></ul>
+      </form>
+    </section>
+
+    <!-- Step 2: instant summary -->
+    <section class="card" aria-labelledby="summary-title">
+      <h2 id="summary-title">Your estimate</h2>
+      <div id="summary" class="stats" aria-live="polite"></div>
+      <p id="summary-note" class="muted small"></p>
+    </section>
+
+    <!-- Step 3: lead form (hidden once submitted) -->
+    <section id="gate" class="card highlight" aria-labelledby="gate-title">
+      <h2 id="gate-title">Get the full breakdown</h2>
+      <p>Line-by-line costs, the full exit waterfall, a timeline to close, a document checklist, and a PDF to keep.</p>
+      <form id="lead-form" novalidate>
+        <div class="grid">
+          <label>Name
+            <input name="name" type="text" autocomplete="name" maxlength="200" required>
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" maxlength="320" required>
+          </label>
+          <label>Your role
+            <select name="role" required>
+              <option value="" selected disabled>Choose one</option>
+              <option value="syndicate_lead">Angel syndicate lead</option>
+              <option value="fund_manager">Emerging fund manager</option>
+              <option value="vc">VC</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>When are you planning your next deal?
+            <select name="dealTiming" required>
+              <option value="" selected disabled>Choose one</option>
+              <option value="lt_1m">Within 1 month</option>
+              <option value="1_3m">1–3 months</option>
+              <option value="3_6m">3–6 months</option>
+              <option value="not_sure">Not sure</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Honeypot: hidden from people, bots tend to fill it in. -->
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <label class="checkbox">
+          <input name="consent" type="checkbox" required>
+          <span id="consent-text"></span>
+        </label>
+        <p class="muted small" id="privacy-note"></p>
+
+        <ul id="lead-errors" class="errors" aria-live="polite"></ul>
+        <button type="submit" class="button">Show my full breakdown</button>
+      </form>
+    </section>
+
+    <!-- Step 4: full breakdown (shown after the form is submitted) -->
+    <section id="full" class="card" aria-labelledby="full-title" hidden>
+      <div class="full-header">
+        <h2 id="full-title">Full breakdown</h2>
+        <button type="button" id="download-pdf" class="button">Download PDF</button>
+      </div>
+      <div id="breakdown"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Estimates only, for illustration. Not financial, legal or tax advice. All figures are placeholder assumptions, not any provider's pricing.</p>
+      <p>Built by Archie Thorpe as a concept.</p>
+    </div>
+  </footer>
+
+  <script src="/vendor/jspdf.umd.min.js" defer></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

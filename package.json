@@ -1,0 +1,14 @@
+{
+  "name": "spv-cost-carry-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free SPV cost & carry calculator with lead capture (concept).",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
